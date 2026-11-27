@@ -2,6 +2,34 @@
 
 YuTheme is the design system of [isyuricunha](https://yuricunha.com)'s projects. Its default **Dark** theme uses a charcoal canvas (`#17191c`), deep panels (`#0f1113`), ivory text (`#e8e4dc`), and teal actions (`#46c2b3`). AMOLED true black (`#000000`), Graphite and White remain optional variants. The theme core is plain CSS with zero dependencies; the React components are optional.
 
+## Design contract 2.8.1 (not the npm package version)
+
+The design version is independent of the npm release. Use the current Dark
+palette (charcoal/teal) for new products unless the user explicitly selects
+another supported variant. The Eclipse visual palette was adopted into Dark;
+do not invent a separate selector or use legacy AMOLED/Graphite as a substitute.
+
+The sole palette authority is [styles/yutheme.css](styles/yutheme.css).
+[styles/theme-contract.json](styles/theme-contract.json) is a generated,
+versioned machine-readable snapshot, including the source SHA-256 and the
+required semantic roles resolved per variant. The optional npm package is not
+required: consumers can vendor the CSS or implement their own mapped tokens.
+Run `pnpm theme:generate` when changing the core; `pnpm theme:check` fails if
+the committed contract drifts, and runs before the test suite.
+
+[styles/verify-theme.mjs](styles/verify-theme.mjs) exports a dependency-free
+browser verification function. Load the contract and run `verifyTheme` in a
+real browser (e.g. Playwright `page.evaluate(verifyTheme, options)`), with
+`theme: 'dark'` unless another variant was explicitly requested. Provide a
+`tokenMap` for local names and `rendered` checks for visible canvas, panel,
+primary text, and action (selector, CSS property, semantic role). The report
+must be green, including visible-component coverage. Check all relevant routes
+and interaction states: importing CSS or asserting source text alone does not
+prove compliance. Check responsive layout, keyboard focus, accessible names,
+contrast, reduced motion, and inspect actual screenshots before delivery.
+Starfield is opt-in, including on login pages; do not mount it automatically
+without the explicit product preference.
+
 ## Install
 
 ```sh

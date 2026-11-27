@@ -47,7 +47,9 @@
     "lint": "eslint . --max-warnings 0",
     "lint:fix": "eslint --fix .",
     "type-check": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "pnpm theme:check && vitest run",
+    "theme:generate": "node scripts/theme-contract.mjs",
+    "theme:check": "node scripts/theme-contract.mjs --check"
   },
   "dependencies": {
     "clsx": "^2.1.1",
